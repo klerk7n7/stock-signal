@@ -1,0 +1,46 @@
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+spring:
+  cache:
+    type: caffeine
+    caffeine:
+      spec: maximumSize=500,expireAfterWrite=30m
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+  liquibase:
+    enabled: true
+    change-log: classpath:db/changelog/db.changelog-master.xml
+    url: ${DB_URL}
+    user: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  jooq:
+    sql-dialect: postgres
+
+ai:
+  api-key: ${DEEPSEEK_API_KEY}
+  base-url: ${DEEPSEEK_URL}
+  model: ${DEEPSEEK_MODEL}
+
+cbr:
+  url: https://www.cbr.ru/DailyInfoWebServ/DailyInfo.asmx
+
+invest:
+  token: ${INVEST_TOKEN}
+
+parser:
+  url: ${PARSER_URL}
+  timeout: 15000
+  agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/101.0.4951.54 Safari/537.36"
+
+ru:
+  invest:
+    bot:
+      token: ${BOT_TOKEN}
+      username: ${BOT_USERNAME}

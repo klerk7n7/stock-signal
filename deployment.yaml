@@ -1,0 +1,55 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: stock-signal
+  namespace: db-postgres
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: fund-app
+  template:
+    metadata:
+      labels:
+        app: fund-app
+    spec:
+      containers:
+      - name: stock-signal
+        image: stock-signal:latest
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 8080
+          name: http
+        env:
+        - name: DB_URL
+          valueFrom:
+            secretKeyRef:
+              name: stock-signal-secrets
+              key: DB_URL
+        - name: DB_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: stock-signal-secrets
+              key: DB_USERNAME
+        - name: DB_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: stock-signal-secrets
+              key: DB_PASSWORD
+        - name: INVEST_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: stock-signal-secrets
+              key: INVEST_TOKEN
+        - name: PARSER_URL
+          valueFrom:
+            secretKeyRef:
+              name: stock-signal-secrets
+              key: PARSER_URL
+        resources:
+          requests:
+            memory: "512Mi"
+            cpu: "250m"
+          limits:
+            memory: "1Gi"
+            cpu: "500m"
